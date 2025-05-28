@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { LuSparkles, LuX, LuCopy, LuCheck, LuRefreshCw } from "react-icons/lu";
 import axios from "axios";
+import { BASE_URL } from "../../utils/apiPaths";
 
 const AIWritingAssistant = ({
   isOpen,
@@ -50,7 +51,7 @@ const AIWritingAssistant = ({
     }
 
     try {
-      const response = await axios.post("http://localhost:8000/api/ai/generate", {
+      const response = await axios.post(`${BASE_URL}/api/ai/generate`, {
 
           prompt,
           fieldType,
